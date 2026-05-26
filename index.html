@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="resources/favicon.ico">
+    <title>Multi-step Register Form | devChallenges.io</title>
+
+    <style>
+      :root{
+        --bg-color: #121826;
+        --form-color: #394150;
+        --inputbox-color: #4D5562;
+        --button-color: #5425AF;
+        --font-color: #E5E7EB;
+        --font-family: inter;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: var(--font-family), sans-serif;
+        color: var(--font-color);
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-image: url(resources/blur-radial.png);
+        background-repeat: no-repeat;
+        background-color: var(--bg-color); 
+      }
+
+      main{
+        display: flex;
+        flex-direction: column;
+        border: none;
+        padding: 2vw;
+        margin-bottom: 2vh;
+        margin-left: 3vw;
+        margin-right: 3vw;
+        min-width: 350px;
+        background-color: var(--form-color);
+      }
+
+      .client-details{
+        display: flex;
+        flex-direction: column;
+        row-gap: 3vh;
+      }
+
+      .step-panel{
+        display: flex;
+        flex-direction: column;
+        row-gap: 3vh;
+      }
+
+      #title{
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .step{
+        display: flex;
+        flex-direction: column;
+        row-gap: 3vh;
+      }
+
+      #component{
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.8vh;
+      }
+
+      #component label{
+        font-size: 13px;
+      }
+
+      label{
+        font-size: 16px;
+      }
+
+      .input-size, .topic-option{
+        font-size: 0.7rem;
+        max-width: 90vw;
+        padding: 1.5vh;
+        border: 1px solid gray;
+        border-radius: 10px;
+      }
+
+      .input-size{
+        background: none;
+        border: 0.5px solid var(--font-color);
+      }
+
+      .input-size::placeholder{
+        color: var(--font-color);
+      }
+
+      .input-size:focus{
+        outline: none;
+        color: var(--font-color);
+        background-color: var(--button-color);
+      }
+
+
+      /* Turned options into clickable buttons */
+      .topic-option{
+        border: 1px solid gray;
+        cursor: pointer;
+        background: none;
+        text-align: left;
+        border-radius: 10px;
+      }
+
+      .topic-option.selected {
+        background-color: var(--button-color);
+        color: white;
+        border-color: var(--button-color);
+      }
+
+      .kyc{
+        display: flex;
+        flex-direction: column;
+        row-gap: 2vh;
+      }
+
+      .details-container{
+        display: flex;
+        align-items: center;
+        column-gap: 0.7vw;
+      }
+
+      .details-container label, .topic-list label{
+        color: var(--inputbox-color);
+        font-size: 12px;
+      }
+
+      .topic-list{
+        display: flex;
+        flex-direction: column;
+      }
+
+      input[type="radio"]{
+        accent-color: var(--button-color);
+        border-color: var(--button-color);
+      }
+
+      #submit-btn{
+        padding:0.9vh 3vh;
+        font-size: 1rem;
+        max-width: fit-content;
+        cursor: pointer;
+        border: none;
+        border-radius: 25px;
+        color: var(--font-color);
+        background-color: var(--button-color);
+      }
+
+      #summary-name, #summary-email{
+        font-size: 12px;
+      }
+
+      .btn-cnt{
+        display: flex;
+        justify-content: center;
+      }
+
+      .footer-bd{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: 2vw;
+      }
+
+      #footer{
+        font-size: 0.75rem;
+      }
+
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: rgb(55, 65, 81);
+      }
+
+      .hidden{
+        display: none !important;
+      }
+      
+      /* Disable manual radio clicking to prevent skipping */
+      .disabled-radio {
+        pointer-events: none;
+      }
+
+      @media (max-width: 500px){
+        main{
+          min-width: 300px;
+        }
+      }
+
+       @media (max-width: 1024px){
+        main{
+          min-width: 300px;
+        }
+
+      }
+
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <form class="client-details" id="multi-step-form" novalidate>
+        
+        <div id="step-1" class="step-panel">
+          <p id="title">Register</p>
+          <div id="component">
+            <label for="name">Name</label>
+            <input class="input-size" id="name" type="text" placeholder="Enter your name" required>
+          </div>
+          <div id="component">
+            <label for="email">Email</label>
+            <input class="input-size" id="email" type="email" placeholder="Example@gmail.com" required>
+          </div>
+        </div>
+
+        <div id="step-2" class="step-panel hidden">
+          <p id="title">Which topics are you interested in?</p>
+          <div class="step" style="margin-top: 2vh;">
+            <button type="button" class="topic-option" data-value="Software Development">Software Development</button>
+            <button type="button" class="topic-option" data-value="User Experience">User Experience</button>
+            <button type="button" class="topic-option" data-value="Graphic Design">Graphic Design</button>
+          </div>
+        </div>
+
+        <div id="step-3" class="step-panel hidden">
+          <p id="title">Summary</p>
+          <div class="kyc" style="margin-top: 2vh;">
+            <span class="contact-details">
+              <span class="details-container">
+                <label>Name:</label>
+                <p id="summary-name"></p>
+              </span>
+              <span class="details-container">
+                <label>Email:</label>
+                <p id="summary-email"></p>
+              </span> 
+            </span>
+            <span class="topic-list">
+              <label>Topics:</label>
+              <ul id="list-item" style="margin-left: 40px; font-size: 12px;"></ul>
+            </span>
+          </div>
+        </div>
+        
+        <div class="btn-cnt"> 
+          <button id="submit-btn" type="submit">Continue</button>
+        </div>
+      </form>
+    </main>
+
+    <div class="footer-bd">
+      <p id="footer">Step 1 of 3</p>
+      <div class="disabled-radio">
+        <input id="radio-1" name="pages" type="radio" checked> 
+        <input id="radio-2" name="pages" type="radio"> 
+        <input id="radio-3" name="pages" type="radio"> 
+      </div>
+    </div>
+
+    <div class="author-info">
+      Coded by <a href="#">Denis</a> | Challenge by <a href="https://www.devchallenges.io?ref=challenge" target="_blank">devChallenges.io</a>
+    </div>
+
+    <script>
+      // State management
+      let currentStep = 1;
+
+      // DOM Elements
+      const form = document.getElementById('multi-step-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const footerText = document.getElementById('footer');
+      
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const topicButtons = document.querySelectorAll('.topic-option');
+
+      // Handle Topic Selection toggling
+      topicButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          button.classList.toggle('selected');
+        });
+      });
+
+      // Central function to control step views
+      function goToStep(step) {
+        currentStep = step;
+
+        // 1. Hide all panels, show active panel
+        document.querySelectorAll('.step-panel').forEach((panel, index) => {
+          if (index === currentStep - 1) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        // 2. Sync footer radio dots
+        document.getElementById(`radio-${currentStep}`).checked = true;
+
+        // 3. Update footer text
+        footerText.innerText = `Step 3 of 3`; // Fallback code structured below
+        footerText.innerText = `Step ${currentStep} of 3`;
+
+        // 4. Update button text on final step
+        if (currentStep === 3) {
+          summaryFill();
+          submitBtn.innerText = "Confirm";
+        } else {
+          submitBtn.innerText = "Continue";
+        }
+      }
+
+      // Fill summary data
+      function summaryFill() {
+        document.getElementById('summary-name').innerText = nameInput.value;
+        document.getElementById('summary-email').innerText = emailInput.value;
+
+        const listItemContainer = document.getElementById("list-item");
+        listItemContainer.innerHTML = ""; // Clear old items
+
+        // Find all selected buttons and map them into list items
+        const selectedTopics = document.querySelectorAll('.topic-option.selected');
+        if(selectedTopics.length === 0) {
+          listItemContainer.innerHTML = "<li>No topics selected</li>";
+        } else {
+          selectedTopics.forEach(topic => {
+            const li = document.createElement('li');
+            li.innerText = topic.getAttribute('data-value');
+            listItemContainer.appendChild(li);
+          });
+        }
+      }
+
+      // Handle Continue / Form Submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault(); // crucial! Stops page reload.
+
+        if (currentStep === 1) {
+          // Validate HTML5 inputs (required flags & email formats)
+          if (!nameInput.checkValidity() || !emailInput.checkValidity()) {
+            form.reportValidity(); // built-in browser error tooltip
+            return;
+          }
+          goToStep(2);
+        } else if (currentStep === 2) {
+          // Optional: Force them to pick at least one topic if wanted, or just pass.
+          goToStep(3);
+        } else if (currentStep === 3) {
+        }
+      });
+    </script>
+  </body>
+</html>
